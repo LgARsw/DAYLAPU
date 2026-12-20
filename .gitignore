@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+app/data/*.db
+app/media/uploads/*
+!app/media/uploads/.gitkeep
+
+.env
+.env.*
+!.env.example
+*.db-shm
+*.db-wal
+*.log
+import/*
+!import/.gitkeep
+*.sqlite*

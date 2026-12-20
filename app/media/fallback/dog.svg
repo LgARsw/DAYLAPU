@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#1c3b30"/>
+  <circle cx="400" cy="300" r="150" fill="#f3eee4"/>
+  <g fill="#1c3b30">
+    <ellipse cx="400" cy="330" rx="70" ry="56"/>
+    <circle cx="308" cy="230" r="34"/>
+    <circle cx="372" cy="188" r="36"/>
+    <circle cx="448" cy="188" r="36"/>
+    <circle cx="508" cy="242" r="30"/>
+  </g>
+  <text x="400" y="520" text-anchor="middle" font-family="Georgia, serif" font-size="42" fill="#f3eee4">Собака</text>
+</svg>

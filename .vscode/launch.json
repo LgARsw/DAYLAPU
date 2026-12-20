@@ -1,0 +1,17 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Дай Лапу · PostgreSQL",
+      "type": "debugpy", "request": "launch", "module": "uvicorn",
+      "args": ["app.main:app", "--host", "127.0.0.1", "--port", "8000"],
+      "cwd": "${workspaceFolder}", "env": {"DAYLAPU_DEMO": "0"}
+    },
+    {
+      "name": "Дай Лапу · резервное демо SQLite",
+      "type": "debugpy", "request": "launch", "module": "uvicorn",
+      "args": ["app.main:app", "--host", "127.0.0.1", "--port", "8000"],
+      "cwd": "${workspaceFolder}", "env": {"DAYLAPU_DEMO": "1"}
+    }
+  ]
+}

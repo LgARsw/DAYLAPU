@@ -1,0 +1,17 @@
+*
+!Dockerfile
+!requirements.txt
+!setup_db.py
+!check_postgres.py
+!sql/
+!sql/**
+!tests/
+!tests/**
+!app/
+!app/**
+**/__pycache__/
+**/*.pyc
+**/*.db*
+**/.env*
+app/media/uploads/
+app/data/

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#8a5a32"/>
+  <circle cx="400" cy="310" r="150" fill="#f3eee4"/>
+  <g fill="#8a5a32">
+    <ellipse cx="400" cy="340" rx="78" ry="60"/>
+    <polygon points="330,250 360,160 410,240"/>
+    <polygon points="470,250 440,160 390,240"/>
+    <circle cx="300" cy="250" r="28"/>
+    <circle cx="500" cy="250" r="28"/>
+  </g>
+  <text x="400" y="530" text-anchor="middle" font-family="Georgia, serif" font-size="42" fill="#f3eee4">Кошка</text>
+</svg>

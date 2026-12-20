@@ -1,0 +1,9 @@
+{
+ "version": "2.0.0",
+ "tasks": [
+   {"label":"Дай Лапу — запуск", "type":"process", "command":"docker", "args":["compose","up","--build","-d"],"problemMatcher":[]},
+   {"label":"Дай Лапу — запуск с ИИ", "type":"process", "command":"docker", "args":["compose","--profile","ai","up","--build","-d"],"problemMatcher":[]},
+   {"label":"Проверить PostgreSQL", "type":"process", "command":"docker", "args":["compose","exec","-T","app","python","check_postgres.py"],"problemMatcher":[]},
+   {"label":"Остановить", "type":"process", "command":"docker", "args":["compose","--profile","ai","down"],"problemMatcher":[]}
+ ]
+}

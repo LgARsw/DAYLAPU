@@ -1,0 +1,100 @@
+name: daylapu
+services:
+  credentials:
+    image: python:3.12-slim-bookworm
+    network_mode: none
+    restart: "no"
+    volumes:
+      - db_auth:/auth
+    command:
+      - python
+      - -c
+      - |
+        from pathlib import Path
+        import secrets
+        target = Path("/auth/pg-password")
+        if not target.exists():
+            temp = target.with_suffix(".tmp")
+            temp.write_text(secrets.token_urlsafe(32))
+            temp.chmod(0o444)
+            temp.replace(target)
+
+  db:
+    image: postgres:16-bookworm
+    depends_on:
+      credentials:
+        condition: service_completed_successfully
+    environment:
+      POSTGRES_DB: pawworld
+      POSTGRES_USER: daylapu
+      POSTGRES_PASSWORD_FILE: /auth/pg-password
+    volumes:
+      - db_auth:/auth:ro
+      - pg_data:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:${DAYLAPU_DB_PORT:-5433}:5432"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "daylapu", "-d", "pawworld"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+      start_period: 10s
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${DAYLAPU_PORT:-8080}:8000"
+    environment:
+      PGHOST: db
+      PGPORT: "5432"
+      PGDATABASE: pawworld
+      PGUSER: daylapu
+      PGPASSWORD_FILE: /auth/pg-password
+      DAYLAPU_DOCKER: "1"
+      LLM_BASE_URL: http://ollama:11434/v1
+      LLM_MODEL: "${DAYLAPU_MODEL:-qwen2.5:1.5b}"
+      LLM_TIMEOUT: "180"
+    volumes:
+      - db_auth:/auth:ro
+      - pet_photos:/srv/daylapu/app/media/uploads
+      - ./import:/import:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/api/health', timeout=4).close()"]
+      interval: 6s
+      timeout: 5s
+      retries: 15
+      start_period: 12s
+
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["ai"]
+    volumes:
+      - model_data:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
+
+  model:
+    image: ollama/ollama:latest
+    profiles: ["ai"]
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_HOST: "http://ollama:11434"
+      MODEL_NAME: "${DAYLAPU_MODEL:-qwen2.5:1.5b}"
+    entrypoint: ["/bin/sh", "-ec"]
+    command: ['ollama show "$$MODEL_NAME" >/dev/null 2>&1 || exec ollama pull "$$MODEL_NAME"']
+    restart: "no"
+
+volumes:
+  db_auth:
+  pg_data:
+  pet_photos:
+  model_data:

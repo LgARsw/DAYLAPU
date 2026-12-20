@@ -41,7 +41,7 @@ def settings():
     key = os.getenv("LLM_API_KEY", "").strip()
     try:
         target = urlparse(url)
-        timeout = min(300, max(3, int(os.getenv("LLM_TIMEOUT", "180"))))
+        timeout = min(180, max(3, int(os.getenv("LLM_TIMEOUT", "25"))))
         local = target.hostname in {"127.0.0.1", "::1", "localhost"}
         if os.getenv("DAYLAPU_DOCKER") == "1" and url == "http://ollama:11434/v1":
             local = True
